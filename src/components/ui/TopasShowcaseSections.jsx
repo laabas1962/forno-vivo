@@ -392,9 +392,6 @@ export function AboutEndSection() {
           <p className="topas-end__copy">
             Born from the warmth of a live stone oven and bold street-food flavors, Forno Vivo brings friends together around bubbling crust, slow-simmered sauces, and vibrant spice. Order online, build your own pie, or pull up a chair with your amigos.
           </p>
-          <Link to="/menu" className="topas-end__cta">
-            Explore Full Menu <ArrowRight size={16} />
-          </Link>
         </div>
       </div>
 
@@ -416,7 +413,6 @@ export function AboutEndSection() {
         </a>
         <nav className="topas-end__links" aria-label="Footer navigation">
           <Link to="/">Home</Link>
-          <Link to="/menu">Menu</Link>
           <Link to="/lab">Pizza Lab</Link>
           <Link to="/login">Sign In</Link>
           <Link to="/signup">Create Account</Link>
