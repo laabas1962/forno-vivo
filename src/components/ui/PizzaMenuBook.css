@@ -1,0 +1,759 @@
+/* ══════════════════════════════════════════════════════════════════
+   PizzaMenuBook.css – Vibrant Mexican Cantina & Site-Matched Menu
+   Matches site palette: #8F0E2A crimson, #FEB914 marigold, #FE8826 orange,
+   #2C9FA2 turquoise, #2D6A4F agave green, #F5F3EB cream, #181818 ink
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── Backdrop ────────────────────────────────────────────────────── */
+.pmb-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background:
+    radial-gradient(circle at 22% 20%, rgba(254, 185, 20, 0.14), transparent 42%),
+    radial-gradient(circle at 78% 78%, rgba(44, 159, 162, 0.14), transparent 46%),
+    radial-gradient(circle at 50% 45%, rgba(43, 24, 16, 0.86) 0%, rgba(14, 9, 7, 0.97) 80%),
+    #120B08;
+  backdrop-filter: blur(12px);
+  animation: pmb-fade-in 0.25s ease both;
+}
+
+@keyframes pmb-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.pmb-stage {
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  animation: pmb-rise 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pmb-rise {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Top Bar ─────────────────────────────────────────────────────── */
+.pmb-topbar {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 4px;
+}
+
+.pmb-topbar-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.pmb-topbar-title {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 900;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #FEB914;
+}
+
+.pmb-topbar-hint {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.8rem;
+  color: rgba(237, 234, 224, 0.72);
+}
+
+.pmb-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pmb-cart-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: none;
+  background: #FEB914;
+  color: #181818;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 0.84rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s, background 0.15s;
+}
+
+.pmb-cart-pill:hover {
+  transform: scale(1.04);
+  background: #ffc83d;
+}
+
+.pmb-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid rgba(237, 234, 224, 0.4);
+  background: rgba(24, 24, 24, 0.35);
+  color: #EDEAE0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s, border-color 0.15s;
+}
+
+.pmb-close:hover {
+  background: #FEB914;
+  border-color: #FEB914;
+  color: #181818;
+  transform: rotate(90deg);
+}
+
+/* ── Flipbook Shell ──────────────────────────────────────────────── */
+.pmb-book-shell {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 26px 48px rgba(0, 0, 0, 0.55));
+}
+
+.pmb-flipbook {
+  margin: 0 auto;
+}
+
+.pmb-sheet {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   HARD COVERS – Vibrant Mexican Fiesta / Site Crimson & Marigold
+   ══════════════════════════════════════════════════════════════════ */
+.pmb-cover-sheet {
+  background: #20120C;
+}
+
+.pmb-cover-fiesta {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(254, 185, 20, 0.14), transparent 60%),
+    linear-gradient(155deg, #321E14 0%, #22130D 55%, #160C08 100%);
+  box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.5);
+}
+
+/* Festive geometric tile bands */
+.pmb-cover-tiles-top,
+.pmb-cover-tiles-bottom {
+  height: 20px;
+  width: 100%;
+  flex-shrink: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #FEB914 0 24px,
+    #2C9FA2 24px 48px,
+    #FE8826 48px 72px,
+    #2D6A4F 72px 96px
+  );
+  border-bottom: 3px solid #181818;
+}
+
+.pmb-cover-tiles-bottom {
+  border-bottom: none;
+  border-top: 3px solid #181818;
+}
+
+.pmb-cover-spine-crease {
+  position: absolute;
+  left: 14px;
+  top: 20px;
+  bottom: 20px;
+  width: 3px;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.45), rgba(255, 255, 255, 0.12));
+}
+
+.pmb-cover-inner {
+  flex: 1;
+  margin: 18px;
+  border: 2.5px solid #FEB914;
+  border-radius: 10px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: radial-gradient(circle, rgba(24, 24, 24, 0.16), transparent 72%);
+}
+
+.pmb-cover-pill {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #2C9FA2;
+  color: #F5F3EB;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.pmb-cover-emblem {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #FEB914;
+  color: #8F0E2A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+  margin-bottom: 14px;
+}
+
+.pmb-cover-emblem--sm {
+  width: 48px;
+  height: 48px;
+}
+
+.pmb-cover-brand {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 900;
+  font-size: 1.05rem;
+  letter-spacing: 0.22em;
+  color: #EDEAE0;
+  text-transform: uppercase;
+}
+
+.pmb-cover-heading {
+  margin: 4px 0 6px;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.8rem, 6vw, 4rem);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  color: #FEB914;
+  text-transform: uppercase;
+  text-shadow: 3px 3px 0 #181818;
+}
+
+.pmb-cover-script {
+  margin: 4px 0 18px;
+  font-family: 'Caveat', cursive;
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: #EDEAE0;
+}
+
+.pmb-cover-tags {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  color: #FE8826;
+}
+
+.pmb-back-inner {
+  gap: 10px;
+}
+
+.pmb-back-quote {
+  margin: 4px 0 10px;
+  font-family: 'Caveat', cursive;
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: #FEB914;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   INTERIOR PAGES – Warm Cream + Vibrant Papel-Picado Accents
+   ══════════════════════════════════════════════════════════════════ */
+.pmb-paper-sheet {
+  background: #F5F3EB;
+  color: #181818;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Colorful Mexican tile strip across the top of each page */
+.pmb-papel-strip {
+  height: 10px;
+  width: 100%;
+  flex-shrink: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #8F0E2A 0 20px,
+    #FEB914 20px 40px,
+    #2C9FA2 40px 60px,
+    #FE8826 60px 80px
+  );
+}
+
+.pmb-gutter-shadow {
+  position: absolute;
+  top: 10px;
+  bottom: 0;
+  width: 22px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.pmb-gutter-shadow--right {
+  right: 0;
+  background: linear-gradient(to left, rgba(24, 24, 24, 0.14), transparent);
+}
+
+.pmb-gutter-shadow--left {
+  left: 0;
+  background: linear-gradient(to right, rgba(24, 24, 24, 0.14), transparent);
+}
+
+.pmb-page-frame {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  padding: 14px 18px 12px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.pmb-page-top-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.pmb-meta-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 4px;
+  background: #8F0E2A;
+  color: #EDEAE0;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.pmb-meta-badge--yellow { background: #FEB914; color: #181818; }
+.pmb-meta-badge--teal   { background: #2C9FA2; color: #F5F3EB; }
+.pmb-meta-badge--orange { background: #FE8826; color: #181818; }
+.pmb-meta-badge--red    { background: #8F0E2A; color: #F5F3EB; }
+.pmb-meta-badge--green  { background: #2D6A4F; color: #F5F3EB; }
+
+.pmb-meta-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 0.9rem;
+  color: #5A0819;
+}
+
+/* ── Welcome Page (Page 1) ───────────────────────────────────────── */
+.pmb-welcome-hero {
+  background: #8F0E2A;
+  color: #EDEAE0;
+  border-radius: 10px;
+  padding: 18px 16px;
+  border: 2px solid #181818;
+  box-shadow: 4px 4px 0 #FEB914;
+  margin-bottom: 14px;
+}
+
+.pmb-welcome-kicker {
+  display: inline-block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  color: #FEB914;
+  margin-bottom: 4px;
+}
+
+.pmb-welcome-title {
+  margin: 0 0 8px;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 900;
+  font-size: 1.65rem;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: #F5F3EB;
+}
+
+.pmb-welcome-copy {
+  margin: 0;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.42;
+  color: rgba(237, 234, 224, 0.9);
+}
+
+.pmb-preface-index {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #EDEAE0;
+  border: 1.5px dashed rgba(24, 24, 24, 0.25);
+}
+
+.pmb-index-heading {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: #8F0E2A;
+  margin-bottom: 2px;
+}
+
+.pmb-index-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 0.96rem;
+  letter-spacing: 0.04em;
+  color: #181818;
+}
+
+.pmb-index-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.pmb-index-dot--yellow { background: #FEB914; }
+.pmb-index-dot--teal   { background: #2C9FA2; }
+.pmb-index-dot--orange { background: #FE8826; }
+.pmb-index-dot--red    { background: #8F0E2A; }
+.pmb-index-dot--green  { background: #2D6A4F; }
+
+.pmb-index-name { flex: 1; }
+.pmb-index-pg {
+  color: #8F0E2A;
+  font-weight: 900;
+}
+
+/* ── Section Header ──────────────────────────────────────────────── */
+.pmb-section-header {
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #181818;
+}
+
+.pmb-section-title {
+  margin: 0;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 900;
+  font-size: 1.5rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: #8F0E2A;
+}
+
+.pmb-section-sub {
+  margin: 3px 0 0;
+  font-family: 'Caveat', cursive;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #2D6A4F;
+}
+
+/* ── Dish Rows ───────────────────────────────────────────────────── */
+.pmb-dish-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  flex: 1;
+  justify-content: space-evenly;
+}
+
+.pmb-dish {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 9px;
+  border-radius: 8px;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(24, 24, 24, 0.14);
+  box-shadow: 0 3px 10px rgba(24, 24, 24, 0.06);
+}
+
+.pmb-dish-thumb-wrap {
+  width: 78px;
+  height: 78px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 2px solid #181818;
+  background: #EDEAE0;
+}
+
+.pmb-dish-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pmb-dish-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pmb-dish-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pmb-dish-title-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pmb-dish-name {
+  margin: 0;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 900;
+  font-size: 0.94rem;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #181818;
+}
+
+.pmb-dish-tag {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: #2C9FA2;
+  color: #F5F3EB;
+}
+
+.pmb-dish-tag--spicy {
+  background: #FE8826;
+  color: #181818;
+}
+
+.pmb-dish-price {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #FEB914;
+  color: #181818;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+}
+
+.pmb-dish-desc {
+  margin: 0;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.79rem;
+  line-height: 1.32;
+  color: #4A443F;
+}
+
+.pmb-dish-actions {
+  margin-top: 2px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.pmb-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #181818;
+  background: #8F0E2A;
+  color: #F5F3EB;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.12s, background 0.15s, color 0.15s;
+}
+
+.pmb-add-btn:hover {
+  background: #FEB914;
+  color: #181818;
+}
+
+.pmb-add-btn:active {
+  transform: scale(0.95);
+}
+
+.pmb-add-btn.is-added {
+  background: #2D6A4F;
+  border-color: #2D6A4F;
+  color: #F5F3EB;
+}
+
+.pmb-qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px;
+  border-radius: 999px;
+  background: #F5EDDF;
+  border: 1.5px solid #181818;
+}
+
+.pmb-qty-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: #181818;
+  color: #FEB914;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.pmb-qty-btn:hover {
+  background: #8F0E2A;
+  color: #FDF7EC;
+}
+
+.pmb-qty-btn:active {
+  transform: scale(0.92);
+}
+
+.pmb-qty-val {
+  min-width: 18px;
+  text-align: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 0.95rem;
+  color: #181818;
+}
+
+/* ── Page Footer ─────────────────────────────────────────────────── */
+.pmb-page-footer {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1.5px dashed rgba(24, 24, 24, 0.22);
+  text-align: center;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #5A0819;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   BOTTOM NAVIGATION
+   ══════════════════════════════════════════════════════════════════ */
+.pmb-nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(24, 24, 24, 0.55);
+  border: 1.5px solid rgba(254, 185, 20, 0.35);
+}
+
+.pmb-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: none;
+  background: #FEB914;
+  color: #181818;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.14s, opacity 0.15s;
+}
+
+.pmb-nav-btn:hover:not(:disabled) {
+  transform: scale(1.04);
+}
+
+.pmb-nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.pmb-nav-info {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #EDEAE0;
+  min-width: 96px;
+  text-align: center;
+}
+
+/* ── Mobile ──────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .pmb-topbar-hint { display: none; }
+  .pmb-page-frame { padding: 10px 12px 8px; }
+  .pmb-dish-thumb-wrap { width: 62px; height: 62px; }
+  .pmb-dish-desc { font-size: 0.74rem; }
+}

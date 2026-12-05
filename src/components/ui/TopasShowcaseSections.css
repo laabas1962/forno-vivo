@@ -1,0 +1,1024 @@
+/* ==========================================================================
+   Bar Topas Wavy Section Transitions (.edge-wave)
+   ========================================================================== */
+.edge-wave {
+  position: relative;
+  --wave: clamp(14px, 2vw, 26px);
+}
+
+.edge-wave::before {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  top: calc(-2 * var(--wave) + 1px);
+  height: calc(2 * var(--wave));
+  background: inherit;
+  pointer-events: none;
+  --R: calc(var(--wave) * 1.28);
+  -webkit-mask:
+    radial-gradient(var(--R) at 50% calc(1.8 * var(--wave)), #000 99%, #0000 101%) calc(50% - 2 * var(--wave)) 0 / calc(4 * var(--wave)) 100%,
+    radial-gradient(var(--R) at 50% calc(-.8 * var(--wave)), #0000 99%, #000 101%) 50% var(--wave) / calc(4 * var(--wave)) 100% repeat-x;
+  mask:
+    radial-gradient(var(--R) at 50% calc(1.8 * var(--wave)), #000 99%, #0000 101%) calc(50% - 2 * var(--wave)) 0 / calc(4 * var(--wave)) 100%,
+    radial-gradient(var(--R) at 50% calc(-.8 * var(--wave)), #0000 99%, #000 101%) 50% var(--wave) / calc(4 * var(--wave)) 100% repeat-x;
+}
+
+/* ==========================================================================
+   Bar Topas-inspired 6-Pic Horizontal Scroll Gallery
+   ========================================================================== */
+.topas-gallery {
+  background: #F5EDDF;
+  color: #9A1730;
+  position: relative;
+}
+
+.topas-gallery__pin {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  align-content: center;
+}
+
+.topas-gallery__giant {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 900;
+  font-stretch: 125%;
+  font-size: clamp(140px, 26vw, 440px);
+  line-height: 0.8;
+  text-transform: uppercase;
+  color: #9A1730;
+  opacity: 0.08;
+  pointer-events: none;
+  margin: 0;
+}
+
+.topas-gallery__head {
+  position: absolute;
+  z-index: 2;
+  top: clamp(78px, 10vh, 112px);
+  left: clamp(20px, 4vw, 60px);
+}
+
+.topas-gallery__kicker {
+  margin: 0 0 8px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 0.92rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #C83E2B;
+}
+
+.topas-gallery__title {
+  margin: 0;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 900;
+  font-size: clamp(34px, 4.4vw, 72px);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  color: #9A1730;
+}
+
+.topas-gallery__track {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 52px);
+  padding: clamp(160px, 22vh, 220px) clamp(24px, 4vw, 60px) 40px 36vw;
+  width: max-content;
+  will-change: transform;
+}
+
+.topas-card {
+  position: relative;
+  flex: none;
+  width: clamp(220px, 22vw, 390px);
+  margin: 0;
+}
+
+.topas-card--low {
+  transform: translateY(6vh);
+}
+
+.topas-card__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #9A1730;
+  box-shadow: 0 36px 64px -32px rgba(96, 21, 13, 0.55);
+  border: 2px solid rgba(154, 23, 48, 0.16);
+}
+
+.topas-card__media img {
+  position: absolute;
+  inset: 0;
+  width: 118%;
+  max-width: none;
+  height: 100%;
+  left: -9%;
+  object-fit: cover;
+}
+
+.topas-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 48% 0 0;
+  background: linear-gradient(transparent, rgba(40, 6, 10, 0.72));
+  pointer-events: none;
+}
+
+.topas-card__title {
+  position: absolute;
+  z-index: 2;
+  left: 7%;
+  right: 10%;
+  bottom: 7%;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.15rem, 1.8vw, 1.7rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: #FDF7EC;
+  text-shadow: 0 4px 16px rgba(40, 6, 10, 0.55);
+}
+
+.topas-card__title span {
+  display: block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: #FEB914;
+  margin-bottom: 2px;
+}
+
+.topas-card__num {
+  position: absolute;
+  top: -0.55em;
+  right: -0.18em;
+  z-index: 2;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(40px, 4vw, 68px);
+  line-height: 1;
+  color: #C83E2B;
+}
+
+.topas-card--end {
+  width: clamp(230px, 26vw, 410px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: #9A1730;
+  color: #F5EDDF;
+  padding: 24px;
+  box-shadow: 0 28px 60px rgba(96, 21, 13, 0.35);
+}
+
+.topas-card--end p {
+  margin: 0 0 6px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(28px, 3.2vw, 52px);
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: #FEB914;
+}
+
+.topas-card--end span {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #F5EDDF;
+}
+
+/* ==========================================================================
+   Fast Delivery Promo Banner (Matching Burger Hub Inspo + Forno Vivo Palette)
+   ========================================================================== */
+.delivery-banner-wrap {
+  background: #FFFFFF;
+  padding: clamp(36px, 5vw, 68px) clamp(20px, 4vw, 60px);
+}
+
+.delivery-banner {
+  max-width: 1220px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #FEB914 0%, #F7A80B 100%);
+  color: #181818;
+  border-radius: 22px;
+  border: 3px solid #181818;
+  box-shadow: 0 18px 44px rgba(24, 12, 8, 0.35);
+  padding: clamp(22px, 3vw, 36px) clamp(24px, 4vw, 48px);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(20px, 3vw, 44px);
+  position: relative;
+  overflow: hidden;
+}
+
+.delivery-banner__left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.delivery-banner__clock {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #FFFDF8;
+  border: 3px solid #181818;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 4px 4px 0 #181818;
+}
+
+.delivery-banner__headline small {
+  display: block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8F0E2A;
+}
+
+.delivery-banner__headline h3 {
+  margin: 0;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.7rem, 2.8vw, 2.6rem);
+  line-height: 0.96;
+  text-transform: uppercase;
+  color: #181818;
+}
+
+.delivery-banner__offer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.delivery-banner__pct {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.delivery-banner__pct strong {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  line-height: 0.9;
+  color: #8F0E2A;
+}
+
+.delivery-banner__pct span {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  color: #181818;
+}
+
+.delivery-banner__code-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.delivery-banner__code-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 0.98rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #181818;
+}
+
+.delivery-banner__code-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 18px;
+  border-radius: 999px;
+  border: 2px solid #181818;
+  background: #181818;
+  color: #FEB914;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.delivery-banner__code-btn:hover {
+  transform: scale(1.04);
+  background: #8F0E2A;
+  color: #FDF7EC;
+}
+
+.delivery-banner__rider {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* ==========================================================================
+   Bar Topas-style Opening Hours (.s-hours) with 3D Pizza on the Disc
+   ========================================================================== */
+.topas-hours {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(64px, 8vh, 110px) clamp(20px, 4vw, 60px);
+  background: #FEB914;
+  color: #9A1730;
+  display: grid;
+  align-content: center;
+  overflow-x: clip;
+}
+
+.topas-hours__disc {
+  position: absolute;
+  right: -7vw;
+  top: 50%;
+  width: min(48vw, 76vh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #9A1730;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.topas-hours__pizza-wrap {
+  position: absolute;
+  right: 0vw;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(46vw, 66vh);
+  height: min(46vw, 66vh);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.topas-hours__pizza-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 28px 42px rgba(24, 6, 10, 0.45));
+}
+
+.topas-hours__head,
+.topas-hours__list,
+.topas-hours__sign {
+  position: relative;
+  z-index: 2;
+}
+
+.topas-hours__head {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.topas-hours__kicker {
+  margin: 0;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 0.96rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #C83E2B;
+}
+
+.topas-hours__title {
+  margin: 0;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 900;
+  font-size: clamp(50px, 7.2vw, 130px);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: #9A1730;
+}
+
+.topas-hours__list {
+  margin: clamp(22px, 3vw, 44px) 0 0;
+  padding: 0;
+  display: grid;
+  gap: clamp(8px, 1.2vw, 16px);
+  width: max-content;
+  max-width: 100%;
+}
+
+.topas-hours__row {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  padding: 0.14em 0.36em 0.16em;
+  border-radius: 18px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(44px, 5.8vw, 102px);
+  line-height: 0.92;
+  text-transform: uppercase;
+  color: #9A1730;
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+.topas-hours__days {
+  font-size: 0.36em;
+  line-height: 1.15;
+  padding-top: 0.2em;
+  letter-spacing: 0.06em;
+}
+
+.topas-hours__time {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.2em;
+}
+
+.topas-hours__time i {
+  font-style: normal;
+  color: #C83E2B;
+  font-size: 0.72em;
+}
+
+.topas-hours__today {
+  position: absolute;
+  right: -0.4em;
+  top: -0.45em;
+  padding: 0.32em 0.6em;
+  border-radius: 999px;
+  background: #C83E2B;
+  color: #FDF7EC;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 900;
+  font-size: clamp(12px, 0.7vw + 8px, 16px);
+  line-height: 1;
+  transform: rotate(8deg);
+}
+
+.topas-hours__row.is-today {
+  background: #9A1730;
+  color: #F5EDDF;
+}
+
+.topas-hours__row.is-today .topas-hours__time i {
+  color: #FEB914;
+}
+
+.topas-hours__sign {
+  margin: clamp(24px, 3vw, 42px) 0 0;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.3rem, 2.2vw, 2.1rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #C83E2B;
+  transform: rotate(-3deg);
+  width: fit-content;
+}
+
+/* ==========================================================================
+   Bar Topas-style Blue Location Section (.s-visit)
+   ========================================================================== */
+.topas-visit {
+  position: relative;
+  padding: clamp(80px, 10vw, 150px) clamp(20px, 4vw, 60px);
+  background: #2C9FA2;
+  color: #EFEFE3;
+  overflow-x: clip;
+}
+
+.topas-visit__marquee {
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  top: 50%;
+  transform: translateY(-50%) rotate(-6deg);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.topas-visit__marquee-track {
+  display: inline-flex;
+  gap: 32px;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 900;
+  font-stretch: 125%;
+  font-size: clamp(90px, 13vw, 220px);
+  line-height: 0.9;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(239, 239, 227, 0.22);
+}
+
+.topas-visit__marquee-track em {
+  font-style: normal;
+  -webkit-text-stroke-color: rgba(254, 185, 20, 0.5);
+}
+
+.topas-visit__grid {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(36px, 5vw, 84px);
+  align-items: center;
+}
+
+.topas-visit__col {
+  display: grid;
+  gap: clamp(18px, 2.4vw, 32px);
+  justify-items: start;
+}
+
+.topas-visit__k {
+  margin: 0 0 8px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 0.96rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #FEB914;
+}
+
+.topas-visit__title {
+  margin: 0;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 900;
+  font-size: clamp(46px, 6.2vw, 108px);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: #EFEFE3;
+}
+
+.topas-visit__address {
+  display: grid;
+  gap: 4px;
+  font-style: normal;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(26px, 2.8vw, 48px);
+  line-height: 1.02;
+  text-transform: uppercase;
+  color: #EFEFE3;
+}
+
+.topas-visit__pin-icon {
+  color: #FEB914;
+  margin-bottom: 6px;
+  animation: topas-pin-hop 2.4s cubic-bezier(0.3, 1.6, 0.5, 1) infinite;
+}
+
+@keyframes topas-pin-hop {
+  0%, 60%, 100% { transform: translateY(0); }
+  75% { transform: translateY(-10px); }
+}
+
+.topas-visit__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.topas-visit__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 0.96rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.topas-visit__btn--creme {
+  background: #EFEFE3;
+  color: #9A1730;
+}
+
+.topas-visit__btn--creme:hover {
+  transform: translateY(-2px);
+  background: #FEB914;
+  color: #181818;
+}
+
+.topas-visit__btn--line {
+  background: transparent;
+  color: #EFEFE3;
+  border: 2px solid rgba(239, 239, 227, 0.65);
+}
+
+.topas-visit__btn--line:hover {
+  transform: translateY(-2px);
+  background: rgba(239, 239, 227, 0.14);
+}
+
+.topas-visit__pictos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+}
+
+.topas-visit__pictos li {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.topas-visit__bubble {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #EFEFE3;
+  color: #9A1730;
+  font-size: 1.45rem;
+  box-shadow: 0 10px 24px rgba(10, 40, 42, 0.25);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.topas-visit__pictos li:hover .topas-visit__bubble {
+  transform: translateY(-5px) scale(1.06);
+  background: #FEB914;
+}
+
+/* Map Card matching Bar Topas .vmap__frame */
+.topas-vmap {
+  position: relative;
+  margin: 0;
+}
+
+.topas-vmap__frame {
+  position: relative;
+  aspect-ratio: 1600 / 1120;
+  border-radius: 30px;
+  overflow: hidden;
+  background: #FBFAF4;
+  box-shadow: 0 46px 84px -36px rgba(10, 40, 42, 0.75), 0 0 0 8px rgba(239, 239, 227, 0.22);
+}
+
+.topas-vmap__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.topas-vmap__poi {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 5px 11px 5px 22px;
+  border-radius: 999px;
+  background: #2C9FA2;
+  color: #EFEFE3;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.4);
+}
+
+.topas-vmap__poi::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: #FEB914;
+}
+
+.topas-vmap__bar {
+  position: absolute;
+  left: 48%;
+  top: 56%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.topas-vmap__pin {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #9A1730;
+  color: #FEB914;
+  border: 3px solid #EFEFE3;
+  display: grid;
+  place-items: center;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 900;
+  font-size: 1.1rem;
+  box-shadow: 0 10px 26px rgba(154, 23, 48, 0.45);
+}
+
+.topas-vmap__aqui {
+  margin-top: 6px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: #9A1730;
+  color: #EFEFE3;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+  box-shadow: 0 10px 24px rgba(10, 40, 42, 0.35);
+}
+
+.topas-vmap__aqui small {
+  display: block;
+  font-size: 0.72rem;
+  color: #FEB914;
+  font-weight: 700;
+}
+
+.topas-vmap__credit {
+  margin-top: 10px;
+  text-align: right;
+  font-size: 0.75rem;
+  color: rgba(239, 239, 227, 0.75);
+}
+
+@media (max-width: 900px) {
+  .topas-visit__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Bar Topas-style About Us & Final Section (.s-end without big pizza)
+   ========================================================================== */
+.topas-end {
+  position: relative;
+  min-height: 85vh;
+  padding: clamp(56px, 8vh, 96px) clamp(20px, 4vw, 60px) 28px;
+  background: #9A1730;
+  color: #F5EDDF;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  overflow-x: clip;
+  isolation: isolate;
+}
+
+.topas-end__top {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.topas-end__about-card {
+  display: grid;
+  gap: 10px;
+  padding: 26px 30px;
+  border-radius: 26px;
+  background: #F5EDDF;
+  color: #9A1730;
+  box-shadow: 0 24px 54px rgba(24, 6, 10, 0.35);
+}
+
+.topas-end__kicker {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 0.9rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #C83E2B;
+}
+
+.topas-end__title {
+  margin: 0;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.8rem, 3vw, 2.7rem);
+  line-height: 1;
+  text-transform: uppercase;
+  color: #9A1730;
+}
+
+.topas-end__copy {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: #3D1A1E;
+}
+
+.topas-end__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin-top: 4px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: #9A1730;
+  color: #F5EDDF;
+  text-decoration: none;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.topas-end__cta:hover {
+  transform: translateY(-2px);
+  background: #181818;
+  color: #FEB914;
+}
+
+.topas-end__pizza-stage {
+  position: relative;
+  height: clamp(280px, 38vw, 430px);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.topas-end__pizza-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.topas-end__trad {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin: 18px 0 8px;
+  color: #FEB914;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.topas-end__big {
+  position: relative;
+  z-index: 2;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 900;
+  font-size: clamp(46px, 11vw, 185px);
+  line-height: 0.85;
+  white-space: nowrap;
+  text-align: center;
+  margin: 0 -24px 20px;
+  color: #F5EDDF;
+  user-select: none;
+}
+
+.topas-end__char {
+  display: inline-block;
+  transition: transform 0.22s cubic-bezier(0.3, 1.6, 0.5, 1), color 0.2s ease;
+  cursor: default;
+}
+
+.topas-end__char:hover {
+  transform: translateY(-26px) rotate(-6deg);
+  color: #FEB914;
+}
+
+.topas-end__meta {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+  padding-top: 20px;
+  border-top: 2px solid rgba(245, 237, 223, 0.3);
+}
+
+.topas-end__logo {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 900;
+  font-size: 1.55rem;
+  letter-spacing: -0.02em;
+  color: #F5EDDF;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.topas-end__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+}
+
+.topas-end__links a {
+  color: #F5EDDF;
+  text-decoration: none;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.topas-end__links a:hover {
+  color: #FEB914;
+}
+
+.topas-end__copy-foot {
+  font-size: 0.84rem;
+  color: rgba(245, 237, 223, 0.78);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .delivery-banner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .delivery-banner__left {
+    justify-content: center;
+  }
+
+  .delivery-banner__rider {
+    justify-content: center;
+  }
+
+  .topas-hours {
+    align-content: start;
+    padding-bottom: 320px;
+  }
+
+  .topas-hours__disc {
+    top: auto;
+    bottom: -140px;
+    right: -80px;
+    transform: none;
+    width: 380px;
+  }
+
+  .topas-hours__pizza-wrap {
+    top: auto;
+    bottom: -10px;
+    right: 0;
+    left: 0;
+    margin: 0 auto;
+    transform: none;
+    width: 300px;
+    height: 300px;
+  }
+
+  .topas-gallery__track {
+    padding: 150px 20px 30px 8vw;
+    gap: 18px;
+  }
+}
