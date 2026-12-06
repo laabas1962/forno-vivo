@@ -1,21 +1,31 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { onAuthStateChanged } from 'firebase/auth';
-import { Flame, ShoppingBag, BookOpen, LogOut } from 'lucide-react';
-import { auth } from '../../firebase/config';
-import { logoutUser } from '../../services/authService';
+import { Flame, ShoppingBag, BookOpen, LogOut, Receipt } from 'lucide-react';
+import { AUTH_EVENT, fetchMe, getCurrentUser, logoutUser } from '../../services/authService';
 
-export default function Navbar({ cartCount = 0, onOpenCart, onOpenMenu }) {
-  const [user, setUser] = useState(null);
+export default function Navbar({ cartCount = 0, onOpenCart, onOpenMenu, onOpenOrders }) {
+  const [user, setUser] = useState(() => getCurrentUser());
   const [accountOpen, setAccountOpen] = useState(false);
   const accountRef = useRef(null);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser);
-      if (!currentUser) setAccountOpen(false);
+    const syncUser = () => {
+      const current = getCurrentUser();
+      setUser(current);
+      if (!current) setAccountOpen(false);
+    };
+
+    fetchMe().then((me) => {
+      if (me) setUser(me);
+      else syncUser();
     });
-    return unsubscribe;
+
+    window.addEventListener(AUTH_EVENT, syncUser);
+    window.addEventListener('storage', syncUser);
+    return () => {
+      window.removeEventListener(AUTH_EVENT, syncUser);
+      window.removeEventListener('storage', syncUser);
+    };
   }, []);
 
   useEffect(() => {
@@ -192,7 +202,7 @@ export default function Navbar({ cartCount = 0, onOpenCart, onOpenMenu }) {
               }}
             >
               <span aria-hidden="true" style={{ fontSize: '1.05rem', lineHeight: 1 }}>👤</span>
-              <span>{user.displayName || 'Account'}</span>
+              <span>{user.full_name || 'Account'}</span>
             </button>
 
             {accountOpen && (
@@ -223,7 +233,7 @@ export default function Navbar({ cartCount = 0, onOpenCart, onOpenMenu }) {
                     color: '#FEB914',
                     textTransform: 'uppercase',
                   }}>
-                    {user.displayName || 'Forno Vivo Member'}
+                    {user.full_name || 'Forno Vivo Member'}
                   </div>
                   <div style={{
                     fontSize: '0.82rem',
@@ -234,6 +244,37 @@ export default function Navbar({ cartCount = 0, onOpenCart, onOpenMenu }) {
                     {user.email}
                   </div>
                 </div>
+
+                {onOpenOrders && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAccountOpen(false);
+                      onOpenOrders();
+                    }}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '8px',
+                      width: '100%',
+                      padding: '9px 12px',
+                      borderRadius: '10px',
+                      background: 'rgba(254,185,20,0.16)',
+                      color: '#FEB914',
+                      border: '1px solid rgba(254,185,20,0.45)',
+                      cursor: 'pointer',
+                      fontFamily: "'Barlow Condensed', sans-serif",
+                      fontWeight: 800,
+                      fontSize: '0.85rem',
+                      letterSpacing: '0.08em',
+                      textTransform: 'uppercase',
+                    }}
+                  >
+                    <Receipt size={15} />
+                    <span>My Orders</span>
+                  </button>
+                )}
 
                 <button
                   type="button"

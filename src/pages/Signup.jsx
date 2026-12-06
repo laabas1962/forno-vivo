@@ -32,22 +32,11 @@ function Signup() {
     try {
       setLoading(true);
 
-      const user = await registerUser(name, email, password);
-
-      console.log("Registered user:", user.uid);
+      await registerUser(name, email, phone, password);
       navigate("/");
     } catch (err) {
-      console.error(err.code, err.message);
-
-      if (err.code === "auth/email-already-in-use") {
-        setError("This email is already registered. Try signing in instead.");
-      } else if (err.code === "auth/weak-password") {
-        setError("Password must be at least 6 characters.");
-      } else if (err.code === "auth/invalid-email") {
-        setError("Please enter a valid email address.");
-      } else {
-        setError("Unable to create account. Please try again.");
-      }
+      console.error(err.status, err.message);
+      setError(err.message || "Unable to create account. Please try again.");
     } finally {
       setLoading(false);
     }

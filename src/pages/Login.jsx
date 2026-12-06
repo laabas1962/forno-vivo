@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Flame } from "lucide-react";
-import { loginUser, resetPassword } from "../services/authService";
+import { loginUser } from "../services/authService";
 import loginPhoto from "../components/3d/munupic/loginphoto.jpg";
 import "./AuthPages.css";
 
@@ -12,52 +12,20 @@ function Login() {
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [info, setInfo] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     setError("");
-    setInfo("");
 
     try {
       setLoading(true);
-
-      // CONNECT TO FIREBASE LOGIN
-      const user = await loginUser(email, password);
-
-      console.log("Logged in:", user.uid);
+      await loginUser(email, password);
       navigate("/");
     } catch (err) {
-      console.error(err.code, err.message);
-
-      if (
-        err.code === "auth/invalid-credential" ||
-        err.code === "auth/wrong-password" ||
-        err.code === "auth/user-not-found"
-      ) {
-        setError("Incorrect email or password.");
-      } else {
-        setError("Unable to sign in. Please try again.");
-      }
+      console.error(err.status, err.message);
+      setError(err.message || "Unable to sign in. Please try again.");
     } finally {
       setLoading(false);
-    }
-  };
-
-  const handleForgotPassword = async () => {
-    setError("");
-    setInfo("");
-    if (!email) {
-      setError("Enter your email address above to reset your password.");
-      return;
-    }
-    try {
-      await resetPassword(email);
-      setInfo("Password reset email sent! Check your inbox.");
-    } catch (err) {
-      console.error(err.code, err.message);
-      setError("Could not send password reset email.");
     }
   };
 
@@ -109,18 +77,7 @@ function Login() {
             required
           />
 
-          <div className="auth-aux-row">
-            <button
-              type="button"
-              className="auth-text-btn"
-              onClick={handleForgotPassword}
-            >
-              Forgot password?
-            </button>
-          </div>
-
           {error && <p className="auth-error">{error}</p>}
-          {info && <p className="auth-success">{info}</p>}
 
           <button type="submit" className="auth-submit" disabled={loading}>
             {loading ? "Signing in..." : "Sign In"}

@@ -298,6 +298,9 @@ PrefacePage.displayName = 'PrefacePage';
 
 /* ─── Menu Dish Row ───────────────────────────────────────────────── */
 function DishRow({ item, qty, onAdd, onUpdateQty }) {
+  const outOfStock = item.available === false || (typeof item.stock === 'number' && item.stock <= 0);
+  const atStockLimit = typeof item.stock === 'number' && qty >= item.stock;
+
   return (
     <article className="pmb-dish">
       <div className="pmb-dish-thumb-wrap">
@@ -315,6 +318,11 @@ function DishRow({ item, qty, onAdd, onUpdateQty }) {
             <h4 className="pmb-dish-name">{item.name}</h4>
             {item.tag && <span className="pmb-dish-tag">{item.tag}</span>}
             {item.spicy && <span className="pmb-dish-tag pmb-dish-tag--spicy">🌶 Spicy</span>}
+            {typeof item.stock === 'number' && (
+              <span className="pmb-dish-tag">
+                {outOfStock ? 'Sold out' : `${item.stock} left`}
+              </span>
+            )}
           </div>
           <span className="pmb-dish-price">{item.price} DA</span>
         </div>
@@ -345,10 +353,11 @@ function DishRow({ item, qty, onAdd, onUpdateQty }) {
               <button
                 type="button"
                 className="pmb-qty-btn"
+                disabled={atStockLimit}
                 aria-label={`Add one more ${item.name}`}
                 onClick={(e) => {
                   e.stopPropagation();
-                  onAdd(item);
+                  if (!atStockLimit) onAdd(item);
                 }}
               >
                 <Plus size={12} strokeWidth={3} />
@@ -358,16 +367,18 @@ function DishRow({ item, qty, onAdd, onUpdateQty }) {
             <button
               type="button"
               className="pmb-add-btn"
+              disabled={outOfStock}
+              style={outOfStock ? { opacity: 0.45, cursor: 'not-allowed' } : undefined}
               onPointerDown={stopFlipPropagation}
               onMouseDown={stopFlipPropagation}
               onTouchStart={stopFlipPropagation}
               onClick={(e) => {
                 e.stopPropagation();
-                onAdd(item);
+                if (!outOfStock) onAdd(item);
               }}
             >
               <Plus size={13} strokeWidth={2.8} />
-              <span>Add</span>
+              <span>{outOfStock ? 'Sold Out' : 'Add'}</span>
             </button>
           )}
         </div>
@@ -377,7 +388,7 @@ function DishRow({ item, qty, onAdd, onUpdateQty }) {
 }
 
 /* ─── Interior Menu Page ──────────────────────────────────────────── */
-const MenuSectionPage = React.forwardRef(({ section, side, cartItems, onAdd, onUpdateQty }, ref) => (
+const MenuSectionPage = React.forwardRef(({ section, side, cartItems, productsMap = {}, onAdd, onUpdateQty }, ref) => (
   <div ref={ref} className={`pmb-sheet pmb-paper-sheet pmb-paper-sheet--${side}`}>
     <div className="pmb-papel-strip" aria-hidden="true" />
     <div
@@ -394,11 +405,15 @@ const MenuSectionPage = React.forwardRef(({ section, side, cartItems, onAdd, onU
 
       <div className="pmb-dish-list">
         {section.items.map((item) => {
-          const qty = cartItems.find((c) => c.id === item.id)?.qty || 0;
+          const live = productsMap[item.name.toLowerCase()];
+          const mergedItem = live
+            ? { ...item, pizzaId: live.id, price: live.price, stock: live.stock, available: live.available }
+            : item;
+          const qty = cartItems.find((c) => c.id === mergedItem.id || (live && c.pizzaId === live.id))?.qty || 0;
           return (
             <DishRow
-              key={item.id}
-              item={item}
+              key={mergedItem.id}
+              item={mergedItem}
               qty={qty}
               onAdd={onAdd}
               onUpdateQty={onUpdateQty}
@@ -419,6 +434,7 @@ export default function PizzaMenuBook({
   cartItems = [],
   cartCount = 0,
   onOpenCart,
+  productsMap = {},
 }) {
   const flipBookRef = useRef(null);
   const [currentPage, setCurrentPage] = useState(0);
@@ -544,6 +560,7 @@ export default function PizzaMenuBook({
                 section={section}
                 side={idx % 2 === 0 ? 'right' : 'left'}
                 cartItems={cartItems}
+                productsMap={productsMap}
                 onAdd={handleAdd}
                 onUpdateQty={onUpdateQty}
               />

@@ -7,9 +7,19 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+import { AUTH_EVENT, getAuthToken } from './services/authService';
+import {
+  addToBackendCart,
+  fetchCart,
+  fetchOrders,
+  fetchProducts,
+  placeOrder,
+  removeFromBackendCart,
+} from './services/apiService';
 
 import Navbar from './components/ui/Navbar';
 import HeroOverlay from './components/ui/HeroOverlay';
@@ -46,9 +56,20 @@ function HomePage({
   cartNotification,
   menuOpen,
   setMenuOpen,
+  productsMap,
   handleAddToCart,
   updateCartQty,
+  handleCheckout,
+  checkoutLoading,
+  checkoutError,
+  ordersOpen,
+  setOrdersOpen,
+  orders,
+  ordersLoading,
+  ordersError,
+  openOrders,
 }) {
+  const navigate = useNavigate();
   const [heroSceneReady, setHeroSceneReady] = useState(false);
   const heroRef = useRef(null);
   const heroTitleRef = useRef(null);
@@ -130,6 +151,7 @@ function HomePage({
         cartCount={cartCount}
         onOpenCart={() => setCartOpen(true)}
         onOpenMenu={() => setMenuOpen(true)}
+        onOpenOrders={openOrders}
       />
 
       {/* ── Pizza Menu Flipbook Modal ── */}
@@ -141,6 +163,7 @@ function HomePage({
           cartItems={cartItems}
           cartCount={cartCount}
           onOpenCart={() => setCartOpen(true)}
+          productsMap={productsMap}
         />
       )}
 
@@ -282,16 +305,24 @@ function HomePage({
 
             {cartItems.length > 0 && (
               <div style={{ borderTop: '2px solid #181818', paddingTop: '14px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 900, fontSize: '1.1rem', marginBottom: '14px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 900, fontSize: '1.1rem', marginBottom: '10px' }}>
                   <span style={{ fontFamily: "'Archivo', sans-serif", textTransform: 'uppercase' }}>Total</span>
                   <span style={{ color: '#8F0E2A', fontFamily: "'Barlow Condensed', sans-serif", fontSize: '1.25rem' }}>{cartTotal} DA</span>
                 </div>
+                {checkoutError && (
+                  <p style={{ margin: '0 0 10px', color: '#B21236', fontSize: '0.85rem', fontWeight: 700 }}>
+                    {checkoutError}
+                  </p>
+                )}
                 <button
                   type="button"
-                  onClick={() => {
-                    alert(`Order placed for ${cartCount} pizza(s) — Total: ${cartTotal} DA!`);
-                    setCartItems([]);
-                    setCartOpen(false);
+                  disabled={checkoutLoading}
+                  onClick={async () => {
+                    const res = await handleCheckout();
+                    if (res?.requiresAuth) {
+                      setCartOpen(false);
+                      navigate('/login');
+                    }
                   }}
                   style={{
                     width: '100%',
@@ -305,13 +336,119 @@ function HomePage({
                     fontWeight: 900,
                     letterSpacing: '0.08em',
                     textTransform: 'uppercase',
-                    cursor: 'pointer',
+                    cursor: checkoutLoading ? 'wait' : 'pointer',
+                    opacity: checkoutLoading ? 0.7 : 1,
                   }}
                 >
-                  Confirm Order · {cartTotal} DA
+                  {checkoutLoading ? 'Placing Order...' : `Confirm Order · ${cartTotal} DA`}
                 </button>
               </div>
             )}
+          </aside>
+        </div>
+      )}
+
+      {/* ── Order History Drawer ── */}
+      {ordersOpen && (
+        <div
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setOrdersOpen(false);
+          }}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 1100,
+            background: 'rgba(12, 8, 7, 0.72)',
+            backdropFilter: 'blur(6px)',
+            display: 'flex',
+            justifyContent: 'flex-end',
+          }}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Order History"
+        >
+          <aside
+            style={{
+              width: 'min(420px, 92vw)',
+              height: '100%',
+              background: '#F5F3EB',
+              color: '#181818',
+              display: 'flex',
+              flexDirection: 'column',
+              padding: '24px 22px',
+              boxSizing: 'border-box',
+              boxShadow: '-12px 0 40px rgba(0,0,0,0.45)',
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #181818', paddingBottom: '14px' }}>
+              <h2 style={{ margin: 0, fontFamily: "'Archivo', sans-serif", fontWeight: 900, textTransform: 'uppercase', fontSize: '1.45rem', color: '#8F0E2A' }}>
+                My Orders
+              </h2>
+              <button
+                type="button"
+                onClick={() => setOrdersOpen(false)}
+                aria-label="Close orders"
+                style={{
+                  width: '34px',
+                  height: '34px',
+                  borderRadius: '50%',
+                  border: '2px solid #181818',
+                  background: '#FEB914',
+                  color: '#181818',
+                  fontWeight: 900,
+                  fontSize: '0.95rem',
+                  cursor: 'pointer',
+                }}
+              >
+                ✕
+              </button>
+            </div>
+
+            <div style={{ flex: 1, overflowY: 'auto', padding: '16px 0', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+              {ordersLoading ? (
+                <p style={{ color: '#4A443F', fontWeight: 600 }}>Loading your orders...</p>
+              ) : ordersError ? (
+                <p style={{ color: '#B21236', fontWeight: 700 }}>{ordersError}</p>
+              ) : orders.length === 0 ? (
+                <p style={{ color: '#4A443F', textAlign: 'center', marginTop: '48px' }}>
+                  You haven&apos;t placed any orders yet.
+                </p>
+              ) : (
+                orders.map((order) => (
+                  <div
+                    key={order.order_id}
+                    style={{
+                      padding: '12px 14px',
+                      borderRadius: '10px',
+                      border: '1.5px solid #181818',
+                      background: '#FFFDF7',
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
+                      <span style={{ fontFamily: "'Archivo', sans-serif", fontWeight: 900, fontSize: '0.95rem', color: '#8F0E2A' }}>
+                        Order #{order.order_id}
+                      </span>
+                      <span style={{ fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', padding: '2px 8px', borderRadius: '999px', background: '#FEB914' }}>
+                        {order.status || 'Confirmed'}
+                      </span>
+                    </div>
+                    <div style={{ fontSize: '0.78rem', color: '#4A443F', marginBottom: '8px' }}>
+                      {order.order_date ? new Date(order.order_date).toLocaleString() : ''}
+                    </div>
+                    <ul style={{ margin: '0 0 8px', paddingLeft: '18px', fontSize: '0.85rem' }}>
+                      {(order.items || []).map((it, idx) => (
+                        <li key={idx}>
+                          {it.quantity}× {it.name} ({it.unit_price} DA)
+                        </li>
+                      ))}
+                    </ul>
+                    <div style={{ fontWeight: 900, textAlign: 'right', color: '#181818' }}>
+                      Total: {order.total_amount} DA
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
           </aside>
         </div>
       )}
@@ -450,44 +587,179 @@ export default function App() {
   const [cartOpen, setCartOpen] = useState(false);
   const [cartNotification, setCartNotification] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [productsMap, setProductsMap] = useState({});
+  const [checkoutLoading, setCheckoutLoading] = useState(false);
+  const [checkoutError, setCheckoutError] = useState('');
+  const [ordersOpen, setOrdersOpen] = useState(false);
+  const [orders, setOrders] = useState([]);
+  const [ordersLoading, setOrdersLoading] = useState(false);
+  const [ordersError, setOrdersError] = useState('');
+  const idempotencyKeyRef = useRef(null);
+
   const cartCount = cartItems.reduce((sum, item) => sum + item.qty, 0);
   const cartTotal = cartItems.reduce((sum, item) => sum + item.price * item.qty, 0);
 
+  const showToast = useCallback((msg) => {
+    setCartNotification(msg);
+    window.setTimeout(() => {
+      setCartNotification(null);
+    }, 3000);
+  }, []);
+
+  const loadProducts = useCallback(async () => {
+    try {
+      const list = await fetchProducts();
+      const map = {};
+      (list || []).forEach((p) => {
+        if (p?.name) map[p.name.toLowerCase()] = p;
+      });
+      setProductsMap(map);
+    } catch {
+      // Keep static fallback menu if backend is offline
+    }
+  }, []);
+
+  const syncCartFromBackend = useCallback(async () => {
+    if (!getAuthToken()) return;
+    try {
+      const data = await fetchCart();
+      if (Array.isArray(data?.items)) {
+        setCartItems(
+          data.items.map((row) => ({
+            id: row.name ? row.name.toLowerCase() : String(row.pizza_id),
+            pizzaId: row.pizza_id,
+            name: row.name,
+            price: Number(row.price) || 0,
+            qty: Number(row.quantity) || 1,
+          }))
+        );
+      }
+    } catch {
+      // Ignore if backend cart endpoint is unavailable
+    }
+  }, []);
+
+  useEffect(() => {
+    loadProducts();
+    syncCartFromBackend();
+
+    const onAuth = () => {
+      if (getAuthToken()) {
+        syncCartFromBackend();
+      } else {
+        setCartItems([]);
+        setOrders([]);
+      }
+    };
+    window.addEventListener(AUTH_EVENT, onAuth);
+    return () => window.removeEventListener(AUTH_EVENT, onAuth);
+  }, [loadProducts, syncCartFromBackend]);
+
   const handleAddToCart = useCallback((pizza) => {
+    setCheckoutError('');
+    idempotencyKeyRef.current = null;
+    const live = pizza.name ? productsMap[pizza.name.toLowerCase()] : null;
+    const pizzaId = pizza.pizzaId || live?.id || null;
+
     setCartItems((prev) => {
       const key = pizza.id || pizza.name;
       const existing = prev.find((item) => (item.id || item.name) === key);
       if (existing) {
         return prev.map((item) =>
-          (item.id || item.name) === key ? { ...item, qty: item.qty + 1 } : item
+          (item.id || item.name) === key ? { ...item, pizzaId: pizzaId || item.pizzaId, qty: item.qty + 1 } : item
         );
       }
       return [
         ...prev,
         {
           id: key,
+          pizzaId,
           name: pizza.name,
-          price: Number(pizza.price) || 0,
+          price: Number(live?.price ?? pizza.price) || 0,
           img: pizza.img,
           qty: 1,
         },
       ];
     });
-    setCartNotification(`${pizza.name} added to your cart! 🍕`);
 
-    window.setTimeout(() => {
-      setCartNotification(null);
-    }, 2800);
-  }, []);
+    if (getAuthToken() && pizzaId) {
+      addToBackendCart(pizzaId, 1).catch(() => {});
+    }
+
+    showToast(`${pizza.name} added to your cart! 🍕`);
+  }, [productsMap, showToast]);
 
   const updateCartQty = useCallback((id, delta) => {
-    setCartItems((prev) =>
-      prev
+    setCheckoutError('');
+    idempotencyKeyRef.current = null;
+
+    setCartItems((prev) => {
+      const target = prev.find((item) => item.id === id);
+      const next = prev
         .map((item) =>
           item.id === id ? { ...item, qty: item.qty + delta } : item
         )
-        .filter((item) => item.qty > 0)
-    );
+        .filter((item) => item.qty > 0);
+
+      if (getAuthToken() && target?.pizzaId) {
+        const newQty = target.qty + delta;
+        if (delta > 0) {
+          addToBackendCart(target.pizzaId, delta).catch(() => {});
+        } else if (newQty <= 0) {
+          removeFromBackendCart(target.pizzaId).catch(() => {});
+        } else {
+          removeFromBackendCart(target.pizzaId)
+            .then(() => addToBackendCart(target.pizzaId, newQty))
+            .catch(() => {});
+        }
+      }
+
+      return next;
+    });
+  }, []);
+
+  const handleCheckout = useCallback(async () => {
+    if (!getAuthToken()) {
+      return { requiresAuth: true };
+    }
+
+    setCheckoutError('');
+    setCheckoutLoading(true);
+    try {
+      if (!idempotencyKeyRef.current) {
+        idempotencyKeyRef.current = crypto.randomUUID();
+      }
+      const res = await placeOrder(idempotencyKeyRef.current);
+      idempotencyKeyRef.current = null;
+      setCartItems([]);
+      setCartOpen(false);
+      loadProducts();
+      showToast(
+        res?.duplicate
+          ? `Order #${res.order?.order_id} already confirmed!`
+          : `Order #${res.order?.order_id} placed! Total: ${res.order?.total_amount} DA 🍕`
+      );
+      return res;
+    } catch (err) {
+      setCheckoutError(err.message || 'Could not place order.');
+      return null;
+    } finally {
+      setCheckoutLoading(false);
+    }
+  }, [loadProducts, showToast]);
+
+  const openOrders = useCallback(async () => {
+    setOrdersOpen(true);
+    setOrdersLoading(true);
+    setOrdersError('');
+    try {
+      const list = await fetchOrders();
+      setOrders(Array.isArray(list) ? list : []);
+    } catch (err) {
+      setOrdersError(err.message || 'Could not load orders.');
+    } finally {
+      setOrdersLoading(false);
+    }
   }, []);
 
   return (
@@ -505,8 +777,18 @@ export default function App() {
               cartNotification={cartNotification}
               menuOpen={menuOpen}
               setMenuOpen={setMenuOpen}
+              productsMap={productsMap}
               handleAddToCart={handleAddToCart}
               updateCartQty={updateCartQty}
+              handleCheckout={handleCheckout}
+              checkoutLoading={checkoutLoading}
+              checkoutError={checkoutError}
+              ordersOpen={ordersOpen}
+              setOrdersOpen={setOrdersOpen}
+              orders={orders}
+              ordersLoading={ordersLoading}
+              ordersError={ordersError}
+              openOrders={openOrders}
             />
           }
         />
